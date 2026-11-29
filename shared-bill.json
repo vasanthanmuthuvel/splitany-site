@@ -1,0 +1,238 @@
+{
+  "id": "bill_mx1jdu0x_srxuy2",
+  "name": "Vagamon Trip",
+  "currency": "INR",
+  "createdAt": "2026-11-29T07:47:31.521Z",
+  "participants": [
+    {
+      "id": "p_mx1jn8em_14we4v",
+      "name": "Vasanthan Muthuvel"
+    },
+    {
+      "id": "p_mx1jnczd_52u3rh",
+      "name": "Arunkumar J"
+    },
+    {
+      "id": "p_mx1jnhxm_utbebo",
+      "name": "Prakash C"
+    },
+    {
+      "id": "p_mx1jnkc7_6kn1gd",
+      "name": "KK"
+    },
+    {
+      "id": "p_mx1jnqs5_ae3c1q",
+      "name": "Murugesh"
+    },
+    {
+      "id": "p_mx1jny4j_v4lh3b",
+      "name": "Deepak"
+    },
+    {
+      "id": "p_mx1jo275_objnni",
+      "name": "Singara Velu"
+    },
+    {
+      "id": "p_mx1jo66n_igw48o",
+      "name": "Raghudeep"
+    },
+    {
+      "id": "p_mx1joa5y_lh4afn",
+      "name": "Vetrivel"
+    },
+    {
+      "id": "p_mx1jojrg_bw0vwy",
+      "name": "Ragav"
+    },
+    {
+      "id": "p_mx1joss1_pgc6gl",
+      "name": "Saro"
+    },
+    {
+      "id": "p_mx1jpi48_6ff9kh",
+      "name": "Senthil"
+    },
+    {
+      "id": "p_mx1jpygn_lpx51z",
+      "name": "Ramakreshnan"
+    },
+    {
+      "id": "p_mx1kmcz6_rni4b6",
+      "name": "Hari"
+    },
+    {
+      "id": "p_mx1kmhbl_4hr8vj",
+      "name": "Praveen"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "e_mx1k0h3t_z51db7",
+      "description": "Train - Egmore to Dindigul",
+      "amount": 12176.59,
+      "payerId": "p_mx1jn8em_14we4v",
+      "date": "2026-10-13",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mx1kmcz6_rni4b6",
+        "p_mx1kmhbl_4hr8vj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mx1kv9kp_9gxzf0",
+      "description": "Train Dindigul to Chennai",
+      "amount": 12339.13,
+      "payerId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mx1kmcz6_rni4b6",
+        "p_mx1kmhbl_4hr8vj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mx1kww76_xt7kkx",
+      "description": "Stay advance",
+      "amount": 10000,
+      "payerId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mx1kmcz6_rni4b6",
+        "p_mx1kmhbl_4hr8vj"
+      ],
+      "splits": {}
+    }
+  ],
+  "incomes": [
+    {
+      "id": "i_mx1mu68p_h2h3z1",
+      "description": "Arun",
+      "amount": 4000,
+      "payerId": "p_mx1jnczd_52u3rh",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "i_mx1mvfs0_c6o5ur",
+      "description": "KK",
+      "amount": 5000,
+      "payerId": "p_mx1jnkc7_6kn1gd",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "i_mx1mzsoo_8rr8us",
+      "description": "Murugesh",
+      "amount": 2000,
+      "payerId": "p_mx1jnqs5_ae3c1q",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "i_mx1n1cf6_86fnfg",
+      "description": "deepak",
+      "amount": 2000,
+      "payerId": "p_mx1jny4j_v4lh3b",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "i_mx1n1wx3_04osza",
+      "description": "singaravelu",
+      "amount": 2000,
+      "payerId": "p_mx1jo275_objnni",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "i_mx1n33pv_je27c3",
+      "description": "raghudeep",
+      "amount": 4000,
+      "payerId": "p_mx1jo66n_igw48o",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "i_mx1n3qr1_61s8id",
+      "description": "vetri",
+      "amount": 2000,
+      "payerId": "p_mx1joa5y_lh4afn",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "i_mx1n48y5_6ejhxx",
+      "description": "ragav",
+      "amount": 4000,
+      "payerId": "p_mx1jojrg_bw0vwy",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "i_mx1n52de_ls1fpo",
+      "description": "saro",
+      "amount": 4000,
+      "payerId": "p_mx1joss1_pgc6gl",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "i_mx1n5o8w_3ldp42",
+      "description": "senthil",
+      "amount": 4000,
+      "payerId": "p_mx1jpi48_6ff9kh",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "i_mx1n5w01_pb26i9",
+      "description": "ramu",
+      "amount": 4000,
+      "payerId": "p_mx1jpygn_lpx51z",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-11-29"
+    }
+  ]
+}

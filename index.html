@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SplitAny — Shared bill</title>
+    <meta name="description" content="View a read-only copy of a SplitAny shared bill." />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="page-top" class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <div class="brand-text">
+            <h1>SplitAny</h1>
+            <p>Shared bill · read only</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a
+            class="button feedback-link"
+            href="https://github.com/vasanthanmuthuvel/splitany-site/issues/new?template=feedback.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Give feedback on GitHub (opens in a new tab)"
+          >Give feedback</a>
+          <span class="pill">View only</span>
+        </div>
+      </header>
+
+      <p id="viewer-status" class="viewer-status" role="status">Loading shared bill…</p>
+
+      <nav class="mobile-tabs" aria-label="Bill sections" role="tablist" data-mobile-tabs hidden>
+        <button
+          id="viewer-tab-summary"
+          class="button"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="viewer-panel-summary"
+          data-tab="viewer-panel-summary"
+        >Summary</button>
+        <button
+          id="viewer-tab-bill"
+          class="button"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="viewer-panel-bill"
+          data-tab="viewer-panel-bill"
+          tabindex="-1"
+        >Bill</button>
+        <button
+          id="viewer-tab-people"
+          class="button"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="viewer-panel-people"
+          data-tab="viewer-panel-people"
+          tabindex="-1"
+        >People</button>
+        <button
+          id="viewer-tab-expenses"
+          class="button"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="viewer-panel-expenses"
+          data-tab="viewer-panel-expenses"
+          tabindex="-1"
+        >Expenses</button>
+        <button
+          id="viewer-tab-payments"
+          class="button"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="viewer-panel-payments"
+          data-tab="viewer-panel-payments"
+          tabindex="-1"
+        >Payments</button>
+      </nav>
+
+      <main id="viewer-content" class="layout" hidden>
+        <div class="column">
+          <div
+            id="viewer-panel-bill"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="viewer-tab-bill"
+            data-tab-panel
+          >
+            <section class="card" aria-labelledby="bill-heading">
+              <div class="card-header">
+                <h2 id="bill-heading">Bill</h2>
+                <span id="bill-currency" class="pill"></span>
+              </div>
+              <p id="bill-name" class="list-title"></p>
+            </section>
+          </div>
+
+          <div
+            id="viewer-panel-people"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="viewer-tab-people"
+            data-tab-panel
+          >
+            <section class="card" aria-labelledby="participants-heading">
+              <div class="card-header">
+                <h2 id="participants-heading">People</h2>
+                <span id="participant-count" class="pill"></span>
+              </div>
+              <ul id="participant-list" class="list"></ul>
+            </section>
+          </div>
+
+          <div
+            id="viewer-panel-expenses"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="viewer-tab-expenses"
+            data-tab-panel
+          >
+            <section class="card" aria-labelledby="expenses-heading">
+              <div class="card-header">
+                <h2 id="expenses-heading">Expenses</h2>
+                <span id="expense-count" class="pill"></span>
+              </div>
+              <ul id="expense-list" class="list"></ul>
+            </section>
+          </div>
+
+          <div
+            id="viewer-panel-payments"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="viewer-tab-payments"
+            data-tab-panel
+          >
+            <section class="card" aria-labelledby="incomes-heading">
+              <div class="card-header">
+                <h2 id="incomes-heading">Payments</h2>
+                <span id="income-count" class="pill"></span>
+              </div>
+              <ul id="income-list" class="list"></ul>
+            </section>
+          </div>
+        </div>
+
+        <div class="column side">
+          <div
+            id="viewer-panel-summary"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="viewer-tab-summary"
+            data-tab-panel
+          >
+            <section id="summary-section" class="card" aria-labelledby="summary-heading">
+              <div class="card-header"><h2 id="summary-heading">Summary</h2></div>
+              <div id="summary-body" class="summary-grid"></div>
+            </section>
+
+            <section class="card" aria-labelledby="balances-heading">
+              <div class="card-header"><h2 id="balances-heading">Balances</h2></div>
+              <ul id="balance-list" class="list"></ul>
+            </section>
+
+            <section class="card" aria-labelledby="participant-expenses-heading">
+              <div class="card-header"><h2 id="participant-expenses-heading">Per-person expenses</h2></div>
+              <p class="breakdown-note">Paid is what they paid up front; consumed is their assigned share. Expand a person for itemized expenses.</p>
+              <ul id="participant-expense-list" class="list participant-breakdown-list"></ul>
+            </section>
+
+            <section class="card" aria-labelledby="settlements-heading">
+              <div class="card-header"><h2 id="settlements-heading">Who pays whom</h2></div>
+              <ul id="settlement-list" class="list"></ul>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <p><strong>SplitAny</strong> · Shared bill, read only.</p>
+        <p>Amounts and participants reflect the latest version published by the bill owner.</p>
+      </footer>
+      <a class="back-to-top" href="#page-top">Back to top</a>
+    </div>
+
+    <script type="module" src="./js/mobile-tabs.js"></script>
+    <script type="module" src="./js/viewer.js"></script>
+  </body>
+</html>

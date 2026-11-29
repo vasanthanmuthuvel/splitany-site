@@ -1,0 +1,50 @@
+name: Feedback
+description: Report a bug, suggest an improvement, or share general feedback.
+title: "Feedback: "
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: What type of feedback is this?
+      options:
+        - Bug report
+        - Feature request
+        - General feedback
+    validations:
+      required: true
+  - type: dropdown
+    id: app_area
+    attributes:
+      label: Which part of the app is this about?
+      options:
+        - Shared bill page
+        - Bill editor
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What would you like us to know?
+      description: Issues are public. Do not include names, account details, or private financial information.
+      placeholder: Describe your feedback.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce (for bug reports)
+      description: Include what you expected to happen and what actually happened.
+      placeholder: |
+        1. Open...
+        2. Select...
+        3. Observe...
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or device (optional)
+      placeholder: For example, Safari on iPhone
+    validations:
+      required: false
