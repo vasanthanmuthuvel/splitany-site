@@ -57,6 +57,8 @@ const el = {
   splitHint: document.getElementById('split-hint'),
   expenseList: document.getElementById('expense-list'),
   expenseCount: document.getElementById('expense-count'),
+  expenseDateFilter: document.getElementById('expense-date-filter'),
+  expenseDateTotal: document.getElementById('expense-date-total'),
   incomeForm: document.getElementById('income-form'),
   incomeDescription: document.getElementById('income-description'),
   incomeAmount: document.getElementById('income-amount'),
@@ -85,6 +87,7 @@ let splitMethod = 'equal';
 let editingExpenseId = null;
 let editingIncomeId = null;
 let toastTimer = null;
+let selectedExpenseDate = '';
 
 /* ------------------------------------------------------------------ utils */
 
@@ -334,43 +337,92 @@ function updateSplitHint() {
 function renderExpenses() {
   const bill = activeBill();
   const expenses = bill?.expenses ?? [];
-  el.expenseCount.textContent = expenses.length ? String(expenses.length) : '';
+  const dates = [...new Set(expenses.map((expense) => expense.date || ''))].sort();
+  if (selectedExpenseDate && !dates.includes(selectedExpenseDate)) selectedExpenseDate = '';
+  el.expenseDateFilter.innerHTML = [
+    '<option value="">All dates</option>',
+    ...dates.map((date) => `<option value="${escapeHtml(date)}">${escapeHtml(date ? formatDate(date) : 'Undated')}</option>`),
+  ].join('');
+  el.expenseDateFilter.value = selectedExpenseDate;
 
-  if (!expenses.length) {
+  const filteredExpenses = selectedExpenseDate
+    ? expenses.filter((expense) => expense.date === selectedExpenseDate)
+    : expenses;
+  el.expenseCount.textContent = filteredExpenses.length ? String(filteredExpenses.length) : '';
+
+  if (!filteredExpenses.length) {
     el.expenseList.innerHTML = '<li class="empty">No expenses yet.</li>';
+    el.expenseDateTotal.textContent = 'No expenses';
   } else {
     const currency = bill.currency;
-    el.expenseList.innerHTML = expenses
-      .map((expense) => {
-        const payer = bill.participants.find((participant) => participant.id === expense.payerId)?.name ?? 'Someone';
-        const names = (expense.participantIds ?? [])
-          .map((id) => bill.participants.find((participant) => participant.id === id)?.name)
-          .filter(Boolean);
-        const splitText =
-          expense.method === 'equal' ? `${names.length} person${names.length !== 1 ? 's' : ''}` : `${methodLabel(expense.method)} · ${names.join(', ')}`;
+    const total = filteredExpenses.reduce((sum, expense) => sum + toCents(expense.amount), 0);
+    el.expenseDateTotal.textContent = `${selectedExpenseDate ? formatDate(selectedExpenseDate) : 'All dates'} · Total ${formatMoney(total, currency)}`;
+
+    const groups = new Map();
+    for (const expense of filteredExpenses) {
+      const date = expense.date || '';
+      if (!groups.has(date)) groups.set(date, []);
+      groups.get(date).push(expense);
+    }
+
+    el.expenseList.innerHTML = [...groups.entries()]
+      .sort(([firstDate], [secondDate]) => firstDate.localeCompare(secondDate))
+      .map(([date, group]) => {
+        const subtotal = group.reduce((sum, expense) => sum + toCents(expense.amount), 0);
+        const rows = group
+          .map((expense) => {
+            const payer = bill.participants.find((participant) => participant.id === expense.payerId)?.name ?? 'Someone';
+            const names = (expense.participantIds ?? [])
+              .map((id) => bill.participants.find((participant) => participant.id === id)?.name)
+              .filter(Boolean);
+            const splitText =
+              expense.method === 'equal'
+                ? `${names.length} person${names.length !== 1 ? 's' : ''}`
+                : `${methodLabel(expense.method)} · ${names.join(', ')}`;
+            return `
+              <li class="participant-breakdown expense-breakdown">
+                <details>
+                  <summary class="participant-breakdown-summary">
+                    <span class="list-main">
+                      <span class="list-title">${escapeHtml(expense.description)}</span>
+                      <span class="list-meta">${escapeHtml(payer)} paid · ${escapeHtml(formatDate(expense.date))} · ${escapeHtml(splitText)}</span>
+                    </span>
+                    <span class="list-amount">${escapeHtml(formatMoney(toCents(expense.amount), currency))}</span>
+                    <span class="breakdown-count">${names.length} ${names.length === 1 ? 'person' : 'people'}</span>
+                  </summary>
+                  <div class="expense-breakdown-details">
+                    <span class="list-meta">Shared with</span>
+                    <p class="expense-participant-names">${names.length ? names.map(escapeHtml).join(', ') : 'No participants'}</p>
+                    <div class="list-actions">
+                      <button
+                        class="icon-button edit-button"
+                        type="button"
+                        data-edit-expense="${escapeHtml(expense.id)}"
+                        aria-label="Edit ${escapeHtml(expense.description)}"
+                        title="Edit ${escapeHtml(expense.description)}"
+                      >Edit</button>
+                      <button
+                        class="icon-button"
+                        type="button"
+                        data-remove-expense="${escapeHtml(expense.id)}"
+                        aria-label="Remove ${escapeHtml(expense.description)}"
+                        title="Remove ${escapeHtml(expense.description)}"
+                      >&times;</button>
+                    </div>
+                  </div>
+                </details>
+              </li>`;
+          })
+          .join('');
         return `
-          <li class="list-item">
-            <div class="list-main">
-              <span class="list-title">${escapeHtml(expense.description)}</span>
-              <span class="list-meta">${escapeHtml(payer)} paid · ${escapeHtml(formatDate(expense.date))} · ${escapeHtml(splitText)}</span>
-            </div>
-            <span class="list-amount">${escapeHtml(formatMoney(toCents(expense.amount), currency))}</span>
-            <div class="list-actions">
-              <button
-                class="icon-button edit-button"
-                type="button"
-                data-edit-expense="${escapeHtml(expense.id)}"
-                aria-label="Edit ${escapeHtml(expense.description)}"
-                title="Edit ${escapeHtml(expense.description)}"
-              >Edit</button>
-              <button
-                class="icon-button"
-                type="button"
-                data-remove-expense="${escapeHtml(expense.id)}"
-                aria-label="Remove ${escapeHtml(expense.description)}"
-                title="Remove ${escapeHtml(expense.description)}"
-              >&times;</button>
-            </div>
+          <li class="expense-day-group">
+            <details>
+              <summary class="expense-day-total">
+                <span>${escapeHtml(date ? formatDate(date) : 'Undated')}</span>
+                <span>${escapeHtml(formatMoney(subtotal, currency))}</span>
+              </summary>
+              <ul class="list expense-day-expenses">${rows}</ul>
+            </details>
           </li>`;
       })
       .join('');
@@ -945,6 +997,11 @@ el.expenseList.addEventListener('click', (event) => {
   }
   persist();
   render();
+});
+
+el.expenseDateFilter.addEventListener('change', () => {
+  selectedExpenseDate = el.expenseDateFilter.value;
+  renderExpenses();
 });
 
 el.incomeList.addEventListener('click', (event) => {

@@ -714,6 +714,85 @@ input::placeholder {
   text-align: right;
 }
 
+.expense-list-controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.expense-list-controls .field {
+  flex: 0 1 220px;
+  margin: 0;
+}
+
+.expense-date-total {
+  padding-bottom: 9px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.expense-day-total {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.expense-day-group {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.expense-day-total::-webkit-details-marker {
+  display: none;
+}
+
+.expense-day-total::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+.expense-day-group details[open] > .expense-day-total {
+  border-radius: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.expense-day-group details[open] > .expense-day-total::after {
+  content: "-";
+}
+
+.expense-day-expenses {
+  padding: 8px;
+}
+
+.expense-breakdown-summary {
+  min-width: 0;
+}
+
+.expense-breakdown-details {
+  padding: 10px 12px;
+}
+
+.expense-participant-names {
+  margin: 4px 0 10px;
+  overflow-wrap: anywhere;
+}
+
 /* ------------------------------------------------------------------ */
 /* Split panel                                                         */
 /* ------------------------------------------------------------------ */
@@ -982,6 +1061,22 @@ input::placeholder {
     align-items: flex-start;
     gap: 8px;
     padding: 10px;
+  }
+
+  .expense-list-controls {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .expense-list-controls .field {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .expense-date-total {
+    padding: 4px 0;
+    text-align: left;
   }
 
   .participant-expense-details .list-item {

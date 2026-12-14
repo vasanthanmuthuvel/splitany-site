@@ -101,7 +101,7 @@
       "description": "Train Dindigul to Chennai",
       "amount": 12339.13,
       "payerId": "p_mx1jn8em_14we4v",
-      "date": "2026-11-29",
+      "date": "2026-10-14",
       "method": "equal",
       "participantIds": [
         "p_mx1jn8em_14we4v",
@@ -1368,6 +1368,43 @@
         "p_mx1joss1_pgc6gl"
       ],
       "splits": {}
+    },
+    {
+      "id": "e_mxnmd5tm_ki7wrq",
+      "description": "Snacks",
+      "amount": 165,
+      "payerId": "p_mx1jnczd_52u3rh",
+      "date": "2026-12-12",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxnmikhw_tcxw3g",
+      "description": "Train Ticket",
+      "amount": 890,
+      "payerId": "p_mx1kmcz6_rni4b6",
+      "date": "2026-10-14",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jnhxm_utbebo"
+      ],
+      "splits": {}
     }
   ],
   "incomes": [
@@ -1405,7 +1442,7 @@
     },
     {
       "id": "i_mx1n1wx3_04osza",
-      "description": "sSngaravelu",
+      "description": "Singaravelu",
       "amount": 4000,
       "payerId": "p_mx1jo275_objnni",
       "participantId": "p_mx1jn8em_14we4v",
@@ -1474,6 +1511,22 @@
       "payerId": "p_mx1kmhbl_4hr8vj",
       "participantId": "p_mx1jn8em_14we4v",
       "date": "2026-12-14"
+    },
+    {
+      "id": "i_mxnmku20_pq6m74",
+      "description": "Javed",
+      "amount": 5000,
+      "payerId": "p_mxniwyk9_t1swnj",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "i_mxnml5vy_nvijva",
+      "description": "Prakash",
+      "amount": 5000,
+      "payerId": "p_mx1jnhxm_utbebo",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-12-12"
     }
   ]
 }
