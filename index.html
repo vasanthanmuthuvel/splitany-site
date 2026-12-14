@@ -130,6 +130,15 @@
                 <h2 id="expenses-heading">Expenses</h2>
                 <span id="expense-count" class="pill"></span>
               </div>
+              <div class="expense-list-controls">
+                <label class="field compact">
+                  <span class="field-label">Filter by date</span>
+                  <select id="expense-date-filter" aria-label="Filter expenses by date">
+                    <option value="">All dates</option>
+                  </select>
+                </label>
+                <output id="expense-date-total" class="expense-date-total" aria-live="polite"></output>
+              </div>
               <ul id="expense-list" class="list"></ul>
             </section>
           </div>

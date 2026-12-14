@@ -12,6 +12,8 @@ const el = {
   participantList: document.getElementById('participant-list'),
   expenseCount: document.getElementById('expense-count'),
   expenseList: document.getElementById('expense-list'),
+  expenseDateFilter: document.getElementById('expense-date-filter'),
+  expenseDateTotal: document.getElementById('expense-date-total'),
   incomeCount: document.getElementById('income-count'),
   incomeList: document.getElementById('income-list'),
   summaryBody: document.getElementById('summary-body'),
@@ -36,7 +38,95 @@ function renderList(list, entries, emptyMessage, renderEntry) {
   list.innerHTML = entries.length ? entries.map(renderEntry).join('') : `<li class="empty">${emptyMessage}</li>`;
 }
 
+let currentBill = null;
+let selectedExpenseDate = '';
+
+function renderExpenses(bill) {
+  const expenses = bill.expenses ?? [];
+  const dates = [...new Set(expenses.map((expense) => expense.date || ''))].sort();
+  if (selectedExpenseDate && !dates.includes(selectedExpenseDate)) selectedExpenseDate = '';
+  el.expenseDateFilter.innerHTML = [
+    '<option value="">All dates</option>',
+    ...dates.map((date) => `<option value="${escapeHtml(date)}">${escapeHtml(date ? formatDate(date) : 'Undated')}</option>`),
+  ].join('');
+  el.expenseDateFilter.value = selectedExpenseDate;
+
+  const filteredExpenses = selectedExpenseDate
+    ? expenses.filter((expense) => expense.date === selectedExpenseDate)
+    : expenses;
+  el.expenseCount.textContent = filteredExpenses.length ? String(filteredExpenses.length) : '';
+
+  if (!filteredExpenses.length) {
+    el.expenseList.innerHTML = '<li class="empty">No expenses yet.</li>';
+    el.expenseDateTotal.textContent = 'No expenses';
+    return;
+  }
+
+  const currency = bill.currency;
+  const total = filteredExpenses.reduce((sum, expense) => sum + toCents(expense.amount), 0);
+  el.expenseDateTotal.textContent = `${selectedExpenseDate ? formatDate(selectedExpenseDate) : 'All dates'} · Total ${formatMoney(total, currency)}`;
+
+  const groups = new Map();
+  for (const expense of filteredExpenses) {
+    const date = expense.date || '';
+    if (!groups.has(date)) groups.set(date, []);
+    groups.get(date).push(expense);
+  }
+
+  el.expenseList.innerHTML = [...groups.entries()]
+    .sort(([firstDate], [secondDate]) => firstDate.localeCompare(secondDate))
+    .map(([date, group]) => {
+      const subtotal = group.reduce((sum, expense) => sum + toCents(expense.amount), 0);
+      const rows = group
+        .map((expense) => {
+          const payer = bill.participants.find((participant) => participant.id === expense.payerId)?.name ?? 'Someone';
+          const names = (expense.participantIds ?? [])
+            .map((id) => bill.participants.find((participant) => participant.id === id)?.name)
+            .filter(Boolean);
+          const splitText =
+            expense.method === 'equal'
+              ? `${names.length} person${names.length !== 1 ? 's' : ''}`
+              : `${methodLabel(expense.method)} · ${names.join(', ')}`;
+          return `
+            <li class="participant-breakdown expense-breakdown">
+              <details>
+                <summary class="participant-breakdown-summary">
+                  <span class="list-main">
+                    <span class="list-title">${escapeHtml(expense.description)}</span>
+                    <span class="list-meta">${escapeHtml(payer)} paid · ${escapeHtml(formatDate(expense.date))} · ${escapeHtml(splitText)}</span>
+                  </span>
+                  <span class="list-amount">${escapeHtml(formatMoney(toCents(expense.amount), currency))}</span>
+                  <span class="breakdown-count">${names.length} ${names.length === 1 ? 'person' : 'people'}</span>
+                </summary>
+                <div class="expense-breakdown-details">
+                  <span class="list-meta">Shared with</span>
+                  <p class="expense-participant-names">${names.length ? names.map(escapeHtml).join(', ') : 'No participants'}</p>
+                </div>
+              </details>
+            </li>`;
+        })
+        .join('');
+      return `
+        <li class="expense-day-group">
+          <details>
+            <summary class="expense-day-total">
+              <span>${escapeHtml(date ? formatDate(date) : 'Undated')}</span>
+              <span>${escapeHtml(formatMoney(subtotal, currency))}</span>
+            </summary>
+            <ul class="list expense-day-expenses">${rows}</ul>
+          </details>
+        </li>`;
+    })
+    .join('');
+}
+
+el.expenseDateFilter.addEventListener('change', () => {
+  selectedExpenseDate = el.expenseDateFilter.value;
+  if (currentBill) renderExpenses(currentBill);
+});
+
 function renderBill(bill) {
+  currentBill = bill;
   document.title = `SplitAny — ${bill.name}`;
   el.billName.textContent = bill.name;
   el.billCurrency.textContent = bill.currency;
@@ -50,24 +140,7 @@ function renderBill(bill) {
     (participant) => `<li class="list-item"><span class="list-title">${escapeHtml(participant.name)}</span></li>`,
   );
 
-  const expenses = bill.expenses ?? [];
-  el.expenseCount.textContent = expenses.length ? String(expenses.length) : '';
-  renderList(el.expenseList, expenses, 'No expenses yet.', (expense) => {
-    const payer = participants.find((participant) => participant.id === expense.payerId)?.name ?? 'Someone';
-    const names = (expense.participantIds ?? [])
-      .map((id) => participants.find((participant) => participant.id === id)?.name)
-      .filter(Boolean);
-    const splitText =
-      expense.method === 'equal' ? `${names.length} person${names.length !== 1 ? 's' : ''}` : `${methodLabel(expense.method)} · ${names.join(', ')}`;
-    return `
-      <li class="list-item">
-        <div class="list-main">
-          <span class="list-title">${escapeHtml(expense.description)}</span>
-          <span class="list-meta">${escapeHtml(payer)} paid · ${escapeHtml(formatDate(expense.date))} · ${escapeHtml(splitText)}</span>
-        </div>
-        <span class="list-amount">${escapeHtml(formatMoney(toCents(expense.amount), bill.currency))}</span>
-      </li>`;
-  });
+  renderExpenses(bill);
 
   const incomes = bill.incomes ?? [];
   el.incomeCount.textContent = incomes.length ? String(incomes.length) : '';
