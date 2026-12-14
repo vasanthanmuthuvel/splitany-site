@@ -734,6 +734,39 @@ async function importFile(file) {
   }
 }
 
+async function loadPublishedBill({ reportSuccess = true } = {}) {
+  try {
+    const response = await fetch('./shared-bill.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('publish file unavailable');
+
+    const parsed = await response.json();
+    const published = normalizeBill(parsed);
+    if (!published) throw new Error('invalid publish file');
+
+    const existingIndex = state.bills.findIndex((bill) => bill.id === published.id);
+    if (existingIndex >= 0) {
+      state.bills[existingIndex] = published;
+    } else {
+      state.bills.push(published);
+    }
+    state.activeBillId = published.id;
+    resetExpenseForm();
+    resetIncomeForm();
+    splitMethod = 'equal';
+    el.expenseMethod.value = splitMethod;
+    splitValues = {};
+    syncSelection();
+    persist();
+    render();
+
+    if (reportSuccess) toast('Published bill loaded.', 'success');
+    return true;
+  } catch {
+    if (reportSuccess) toast('Could not load shared-bill.json.', 'error');
+    return false;
+  }
+}
+
 function deleteBill() {
   const bill = activeBill();
   if (!bill) return;
@@ -1057,6 +1090,9 @@ el.menu.addEventListener('click', (event) => {
   el.menuButton.setAttribute('aria-expanded', 'false');
 
   switch (button.dataset.action) {
+    case 'load-published':
+      loadPublishedBill();
+      break;
     case 'share':
       shareBill();
       break;
@@ -1088,10 +1124,16 @@ el.incomeDate.value = today();
 
 const imported = importFromHash();
 if (!imported && !state.bills.length) {
-  const bill = createBill({ name: 'My bill', currency: 'INR' });
-  state.bills.push(bill);
-  state.activeBillId = bill.id;
-  persist();
+  loadPublishedBill({ reportSuccess: false }).then((loaded) => {
+    if (!loaded) {
+      const bill = createBill({ name: 'My bill', currency: 'INR' });
+      state.bills.push(bill);
+      state.activeBillId = bill.id;
+      persist();
+      syncSelection();
+      render();
+    }
+  });
 }
 
 syncSelection();

@@ -63,6 +63,10 @@
     {
       "id": "p_mx1kmhbl_4hr8vj",
       "name": "Praveen"
+    },
+    {
+      "id": "p_mxniwyk9_t1swnj",
+      "name": "Javed"
     }
   ],
   "expenses": [
@@ -139,8 +143,508 @@
         "p_mx1joss1_pgc6gl",
         "p_mx1jpi48_6ff9kh",
         "p_mx1jpygn_lpx51z",
-        "p_mx1kmcz6_rni4b6",
-        "p_mx1kmhbl_4hr8vj"
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_raid2d",
+      "description": "Tea at Dindigul",
+      "amount": 315,
+      "payerId": "p_mx1jn8em_14we4v",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_9vt33p",
+      "description": "Breakfast",
+      "amount": 875,
+      "payerId": "p_mx1jnqs5_ae3c1q",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_8xv9mp",
+      "description": "Breakfast",
+      "amount": 80,
+      "payerId": "p_mx1jn8em_14we4v",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jnkc7_6kn1gd"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_a5eld1",
+      "description": "Tea",
+      "amount": 30,
+      "payerId": "p_mx1jnqs5_ae3c1q",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jn8em_14we4v"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_2mv8qz",
+      "description": "Falls",
+      "amount": 420,
+      "payerId": "p_mx1jnqs5_ae3c1q",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_qy6vj9",
+      "description": "Falls Parking",
+      "amount": 40,
+      "payerId": "p_mx1jpygn_lpx51z",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_cbh8n3",
+      "description": "Tea at Cumbum",
+      "amount": 280,
+      "payerId": "p_mx1jn8em_14we4v",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_y8w2ru",
+      "description": "Tea for driver",
+      "amount": 20,
+      "payerId": "p_mx1jpygn_lpx51z",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_tzho0d",
+      "description": "Snacks at Periyar river",
+      "amount": 235,
+      "payerId": "p_mx1jnqs5_ae3c1q",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_0ewblr",
+      "description": "Snacks at Sathiram",
+      "amount": 330,
+      "payerId": "p_mx1jn8em_14we4v",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_98be9v",
+      "description": "Jeep",
+      "amount": 4600,
+      "payerId": "p_mx1jojrg_bw0vwy",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_xldox5",
+      "description": "Bun",
+      "amount": 35,
+      "payerId": "p_mx1jpi48_6ff9kh",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_fowjvx",
+      "description": "Water and Pazhampuri",
+      "amount": 125,
+      "payerId": "p_mx1jnhxm_utbebo",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj",
+        "p_mx1jo275_objnni",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1joa5y_lh4afn"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_fd7cth",
+      "description": "Juice",
+      "amount": 50,
+      "payerId": "p_mx1jojrg_bw0vwy",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_7vse2f",
+      "description": "Tea",
+      "amount": 65,
+      "payerId": "p_mx1jojrg_bw0vwy",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1jpi48_6ff9kh"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_ul5jhx",
+      "description": "Lunch at Thekkady",
+      "amount": 1590.5,
+      "payerId": "p_mx1jny4j_v4lh3b",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1jn8em_14we4v",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jpi48_6ff9kh"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_nvckzp",
+      "description": "Lunch at Thekkady",
+      "amount": 1000,
+      "payerId": "p_mx1jo275_objnni",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_l3mzyr",
+      "description": "Lunch at Thekkady",
+      "amount": 1139,
+      "payerId": "p_mx1jnqs5_ae3c1q",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_ozpznr",
+      "description": "Fruit",
+      "amount": 100,
+      "payerId": "p_mx1jojrg_bw0vwy",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_9kkqyd",
+      "description": "Dinner",
+      "amount": 140,
+      "payerId": "p_mx1jojrg_bw0vwy",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1jpi48_6ff9kh"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_jr6out",
+      "description": "Fruit",
+      "amount": 200,
+      "payerId": "p_mxniwyk9_t1swnj",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_bmuukq",
+      "description": "Soda at river",
+      "amount": 235,
+      "payerId": "p_mx1jnqs5_ae3c1q",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj",
+        "p_mx1jnkc7_6kn1gd"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_n0kynr",
+      "description": "Cool drinks",
+      "amount": 100,
+      "payerId": "p_mx1jpygn_lpx51z",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jn8em_14we4v",
+        "p_mx1jnczd_52u3rh",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd",
+        "p_mx1jnqs5_ae3c1q",
+        "p_mx1jny4j_v4lh3b",
+        "p_mx1jo275_objnni",
+        "p_mx1jo66n_igw48o",
+        "p_mx1joa5y_lh4afn",
+        "p_mx1jojrg_bw0vwy",
+        "p_mx1joss1_pgc6gl",
+        "p_mx1jpi48_6ff9kh",
+        "p_mx1jpygn_lpx51z",
+        "p_mxniwyk9_t1swnj"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_rhfhpu",
+      "description": "Soda at Elappara",
+      "amount": 75,
+      "payerId": "p_mx1jpygn_lpx51z",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jpygn_lpx51z",
+        "p_mx1jnhxm_utbebo",
+        "p_mx1jnkc7_6kn1gd"
+      ],
+      "splits": {}
+    },
+    {
+      "id": "e_mxniwyk9_fvqbbt",
+      "description": "Herbal thailam",
+      "amount": 280,
+      "payerId": "p_mx1jn8em_14we4v",
+      "date": "2026-12-11",
+      "method": "equal",
+      "participantIds": [
+        "p_mx1jnczd_52u3rh"
       ],
       "splits": {}
     }
@@ -157,7 +661,7 @@
     {
       "id": "i_mx1mvfs0_c6o5ur",
       "description": "KK",
-      "amount": 6000,
+      "amount": 7000,
       "payerId": "p_mx1jnkc7_6kn1gd",
       "participantId": "p_mx1jn8em_14we4v",
       "date": "2026-11-29"
@@ -172,7 +676,7 @@
     },
     {
       "id": "i_mx1n1cf6_86fnfg",
-      "description": "deepak",
+      "description": "Deepak",
       "amount": 2000,
       "payerId": "p_mx1jny4j_v4lh3b",
       "participantId": "p_mx1jn8em_14we4v",
@@ -180,7 +684,7 @@
     },
     {
       "id": "i_mx1n1wx3_04osza",
-      "description": "singaravelu",
+      "description": "sSngaravelu",
       "amount": 4000,
       "payerId": "p_mx1jo275_objnni",
       "participantId": "p_mx1jn8em_14we4v",
@@ -188,7 +692,7 @@
     },
     {
       "id": "i_mx1n33pv_je27c3",
-      "description": "raghudeep",
+      "description": "Raghudeep",
       "amount": 4000,
       "payerId": "p_mx1jo66n_igw48o",
       "participantId": "p_mx1jn8em_14we4v",
@@ -196,7 +700,7 @@
     },
     {
       "id": "i_mx1n3qr1_61s8id",
-      "description": "vetri",
+      "description": "Vetri",
       "amount": 5000,
       "payerId": "p_mx1joa5y_lh4afn",
       "participantId": "p_mx1jn8em_14we4v",
@@ -204,7 +708,7 @@
     },
     {
       "id": "i_mx1n48y5_6ejhxx",
-      "description": "ragav",
+      "description": "Ragav",
       "amount": 4000,
       "payerId": "p_mx1jojrg_bw0vwy",
       "participantId": "p_mx1jn8em_14we4v",
@@ -212,7 +716,7 @@
     },
     {
       "id": "i_mx1n52de_ls1fpo",
-      "description": "saro",
+      "description": "Saro",
       "amount": 4000,
       "payerId": "p_mx1joss1_pgc6gl",
       "participantId": "p_mx1jn8em_14we4v",
@@ -220,7 +724,7 @@
     },
     {
       "id": "i_mx1n5o8w_3ldp42",
-      "description": "senthil",
+      "description": "Senthil",
       "amount": 4000,
       "payerId": "p_mx1jpi48_6ff9kh",
       "participantId": "p_mx1jn8em_14we4v",
@@ -228,11 +732,27 @@
     },
     {
       "id": "i_mx1n5w01_pb26i9",
-      "description": "ramu",
+      "description": "Ram",
       "amount": 4000,
       "payerId": "p_mx1jpygn_lpx51z",
       "participantId": "p_mx1jn8em_14we4v",
       "date": "2026-11-29"
+    },
+    {
+      "id": "i_mxnjn87x_d56dkw",
+      "description": "Hari",
+      "amount": 1260,
+      "payerId": "p_mx1kmcz6_rni4b6",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "i_mxnjng43_5h7hcg",
+      "description": "Praveen",
+      "amount": 1260,
+      "payerId": "p_mx1kmhbl_4hr8vj",
+      "participantId": "p_mx1jn8em_14we4v",
+      "date": "2026-12-14"
     }
   ]
 }
