@@ -34,15 +34,18 @@
 
       <nav class="mobile-tabs" aria-label="Bill sections" data-mobile-tabs hidden>
         <label class="mobile-section-picker">
-          <span class="field-label">Go to section</span>
-          <select aria-label="Bill section" data-section-select>
+          <span class="field-label">Bill</span>
+          <select aria-label="Bill section" data-bill-select>
             <option value="viewer-panel-bill">Bill</option>
-            <option value="viewer-panel-summary">Summary</option>
-            <option value="viewer-panel-people">People</option>
-            <option value="viewer-panel-expenses">Expenses</option>
-            <option value="viewer-panel-payments">Payments</option>
           </select>
         </label>
+
+        <div class="mobile-tabs-tabs">
+          <button role="tab" data-tab="viewer-panel-summary" aria-controls="viewer-panel-summary">Summary</button>
+          <button role="tab" data-tab="viewer-panel-people" aria-controls="viewer-panel-people">People</button>
+          <button role="tab" data-tab="viewer-panel-expenses" aria-controls="viewer-panel-expenses">Expenses</button>
+          <button role="tab" data-tab="viewer-panel-payments" aria-controls="viewer-panel-payments">Payments</button>
+        </div>
       </nav>
 
       <main id="viewer-content" class="layout" hidden>
