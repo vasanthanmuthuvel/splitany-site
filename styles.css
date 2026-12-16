@@ -204,6 +204,23 @@ select {
     gap: 8px;
   }
 
+  .header-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .header-controls > .field.compact {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  #new-bill-button,
+  .header-controls > .menu,
+  .header-controls > .menu > .button {
+    width: 100%;
+  }
+
   .feedback-link {
     min-height: 40px;
   }
@@ -246,6 +263,23 @@ select {
     min-height: 44px;
     padding: 8px 5px;
     font-size: 11.5px;
+  }
+
+  #participant-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  #participant-list .participant-tab-item {
+    flex: 0 1 auto;
+    max-width: 100%;
+    gap: 5px;
+    padding: 4px;
+  }
+
+  #participant-list .person-tab {
+    flex: 0 1 auto;
+    max-width: 100%;
   }
 
   .mobile-tabs [aria-selected="true"] {
@@ -608,6 +642,23 @@ input::placeholder {
   background: var(--bg-subtle);
 }
 
+.person-tab {
+  min-width: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.person-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
 .column > .tab-panel > .card > .list > li {
   flex: 0 0 auto;
 }
@@ -948,6 +999,53 @@ input::placeholder {
   padding: 20px;
 }
 
+.person-dialog-content {
+  padding: 20px;
+}
+
+.person-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.person-dialog-header .field-label {
+  margin-bottom: 4px;
+}
+
+.person-dialog-header h2 {
+  overflow-wrap: anywhere;
+}
+
+.person-dialog-status {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.person-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.person-metric {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.person-metric .summary-value {
+  font-size: 15px;
+}
+
 .dialog h2 {
   font-size: 17px;
   margin-bottom: 4px;
@@ -1075,6 +1173,10 @@ input::placeholder {
   .summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+  }
+
+  .person-metrics {
+    grid-template-columns: 1fr;
   }
 
   .summary-item {

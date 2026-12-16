@@ -45,6 +45,10 @@ const el = {
   participantName: document.getElementById('participant-name'),
   participantList: document.getElementById('participant-list'),
   participantCount: document.getElementById('participant-count'),
+  personDialog: document.getElementById('person-dialog'),
+  personDialogName: document.getElementById('person-dialog-name'),
+  personDialogStatus: document.getElementById('person-dialog-status'),
+  personDialogMetrics: document.getElementById('person-dialog-metrics'),
   expenseForm: document.getElementById('expense-form'),
   expenseDescription: document.getElementById('expense-description'),
   expenseAmount: document.getElementById('expense-amount'),
@@ -181,10 +185,13 @@ function renderParticipants() {
   el.participantList.innerHTML = participants
     .map(
       (participant) => `
-      <li class="list-item">
-        <div class="list-main">
-          <span class="list-title">${escapeHtml(participant.name)}</span>
-        </div>
+      <li class="list-item participant-tab-item">
+        <button
+          class="person-tab"
+          type="button"
+          data-person-summary="${escapeHtml(participant.id)}"
+          aria-haspopup="dialog"
+        >${escapeHtml(participant.name)}</button>
         <button
           class="icon-button"
           type="button"
@@ -195,6 +202,35 @@ function renderParticipants() {
       </li>`,
     )
     .join('');
+}
+
+function showParticipantSummary(participantId) {
+  const bill = activeBill();
+  const participant = bill?.participants.find((entry) => entry.id === participantId);
+  if (!bill || !participant) return;
+
+  const balance = computeBalances(bill).find((entry) => entry.id === participantId);
+  const expenses = computeParticipantExpenses(bill).find((entry) => entry.id === participantId);
+  if (!balance || !expenses) return;
+
+  el.personDialogName.textContent = participant.name;
+  el.personDialogStatus.textContent = balance.net > 0
+    ? `${formatMoney(balance.net, bill.currency)} to receive`
+    : balance.net < 0
+      ? `${formatMoney(Math.abs(balance.net), bill.currency)} to pay`
+      : 'Settled up';
+  el.personDialogMetrics.innerHTML = [
+    ['Balance', formatMoney(balance.net, bill.currency)],
+    ['Consumed', formatMoney(expenses.consumed, bill.currency)],
+    ['Paid', formatMoney(expenses.paid, bill.currency)],
+  ]
+    .map(([label, value]) => `
+      <div class="person-metric">
+        <span class="summary-label">${escapeHtml(label)}</span>
+        <span class="summary-value">${escapeHtml(value)}</span>
+      </div>`)
+    .join('');
+  el.personDialog.showModal();
 }
 
 function renderPayerOptions() {
@@ -892,6 +928,12 @@ el.participantForm.addEventListener('submit', (event) => {
 });
 
 el.participantList.addEventListener('click', (event) => {
+  const summaryButton = event.target.closest('[data-person-summary]');
+  if (summaryButton) {
+    showParticipantSummary(summaryButton.dataset.personSummary);
+    return;
+  }
+
   const button = event.target.closest('[data-remove-participant]');
   if (!button) return;
 
@@ -909,6 +951,12 @@ el.participantList.addEventListener('click', (event) => {
   syncSelection();
   persist();
   render();
+});
+
+el.personDialog.addEventListener('click', (event) => {
+  if (event.target === el.personDialog || event.target.closest('[data-close-person-dialog]')) {
+    el.personDialog.close();
+  }
 });
 
 el.expenseForm.addEventListener('submit', (event) => {
