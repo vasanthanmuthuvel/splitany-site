@@ -213,19 +213,26 @@ function showParticipantSummary(participantId) {
   const expenses = computeParticipantExpenses(bill).find((entry) => entry.id === participantId);
   if (!balance || !expenses) return;
 
+  // Net balance: positive = they are owed, negative = they owe.
+  const net = balance.net;
+  const owed = net < 0 ? Math.abs(net) : 0;
+  const toReceive = net > 0 ? net : 0;
+
   el.personDialogName.textContent = participant.name;
-  el.personDialogStatus.textContent = balance.net > 0
-    ? `${formatMoney(balance.net, bill.currency)} to receive`
-    : balance.net < 0
-      ? `${formatMoney(Math.abs(balance.net), bill.currency)} to pay`
+  // Status tells whether they need to pay or receive.
+  el.personDialogStatus.textContent = net > 0
+    ? `${formatMoney(toReceive, bill.currency)} to receive`
+    : net < 0
+      ? `${formatMoney(owed, bill.currency)} to pay`
       : 'Settled up';
+
+  // Metrics: Balance (net), Spent (total paid), Share (net owed/receive).
   el.personDialogMetrics.innerHTML = [
     ['Balance', formatMoney(net, bill.currency)],
-    ['Consumed', formatMoney(expenses.consumed, bill.currency)],
-    ['Paid', formatMoney(expenses.paid, bill.currency)],
+    ['Spent', formatMoney(expenses.paid, bill.currency)],
+    ['Share', net > 0 ? `+${formatMoney(toReceive, bill.currency)}` : net < 0 ? `-${formatMoney(owed, bill.currency)}` : '—'],
   ]
-    .map(([label, value]) => `
-      <div class="person-metric">
+    .map(([label, value]) => `\n      <div class="person-metric">
         <span class="summary-label">${escapeHtml(label)}</span>
         <span class="summary-value">${escapeHtml(value)}</span>
       </div>`)
