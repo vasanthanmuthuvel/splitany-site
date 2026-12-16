@@ -220,7 +220,7 @@ function showParticipantSummary(participantId) {
       ? `${formatMoney(Math.abs(balance.net), bill.currency)} to pay`
       : 'Settled up';
   el.personDialogMetrics.innerHTML = [
-    ['Balance', formatMoney(balance.net, bill.currency)],
+    ['Balance', formatMoney(net, bill.currency)],
     ['Consumed', formatMoney(expenses.consumed, bill.currency)],
     ['Paid', formatMoney(expenses.paid, bill.currency)],
   ]
