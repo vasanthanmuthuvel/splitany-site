@@ -74,8 +74,8 @@ function renderExpenses(bill) {
   }
 
   el.expenseList.innerHTML = [...groups.entries()]
-    .sort(([firstDate], [secondDate]) => firstDate.localeCompare(secondDate))
-    .map(([date, group]) => {
+    .sort(([firstDate], [secondDate]) => secondDate.localeCompare(firstDate))
+    .map(([date, group], index) => {
       const subtotal = group.reduce((sum, expense) => sum + toCents(expense.amount), 0);
       const rows = group
         .map((expense) => {
@@ -108,7 +108,7 @@ function renderExpenses(bill) {
         .join('');
       return `
         <li class="expense-day-group">
-          <details>
+          <details${index === 0 ? ' open' : ''}>
             <summary class="expense-day-total">
               <span>${escapeHtml(date ? formatDate(date) : 'Undated')}</span>
               <span>${escapeHtml(formatMoney(subtotal, currency))}</span>

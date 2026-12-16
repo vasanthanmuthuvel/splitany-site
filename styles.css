@@ -196,18 +196,30 @@ select {
     align-items: stretch;
   }
 
+  .app-header {
+    gap: 10px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .feedback-link {
+    min-height: 40px;
+  }
+
   .layout > .column {
     display: contents;
   }
 
   .mobile-tabs:not([hidden]) {
     position: sticky;
-    top: max(8px, env(safe-area-inset-top));
+    top: max(0px, env(safe-area-inset-top));
     z-index: 15;
     display: flex;
     gap: 6px;
-    margin-bottom: 12px;
-    padding: 5px;
+    margin: 0 -4px 12px;
+    padding: 6px;
     overflow-x: auto;
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -216,28 +228,16 @@ select {
     scrollbar-width: none;
   }
 
-  @media (max-width: 360px) {
-    .mobile-tabs:not([hidden]) {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      overflow: visible;
-    }
-
-    .mobile-tabs .button {
-      width: 100%;
-      min-width: 0;
-    }
-  }
-
   .mobile-tabs::-webkit-scrollbar {
     display: none;
   }
 
   .mobile-tabs .button {
-    flex: 0 0 auto;
+    flex: 1 1 0;
+    min-width: 0;
     min-height: 44px;
-    padding-inline: 8px;
-    font-size: 12px;
+    padding: 8px 5px;
+    font-size: 11.5px;
   }
 
   .mobile-tabs [aria-selected="true"] {
@@ -259,7 +259,7 @@ select {
   }
 
   .back-to-top {
-    display: none;
+    display: none !important;
   }
 }
 
@@ -984,6 +984,25 @@ input::placeholder {
 
   .app-header {
     gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .brand-text h1 {
+    font-size: 18px;
+  }
+
+  .brand-text p {
+    display: none;
+  }
+
+  .editor-note {
+    display: none;
   }
 
   .card {
@@ -1057,10 +1076,15 @@ input::placeholder {
     gap: 12px;
   }
 
+  .column > .tab-panel > .card > .list {
+    max-height: none;
+    overflow: visible;
+  }
+
   .list-item {
     align-items: flex-start;
     gap: 8px;
-    padding: 10px;
+    padding: 8px 10px;
   }
 
   .expense-list-controls {
