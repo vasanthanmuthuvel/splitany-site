@@ -6,7 +6,7 @@ import { normalizeBill } from './storage.js';
 const el = {
   status: document.getElementById('viewer-status'),
   content: document.getElementById('viewer-content'),
-  billCurrency: document.getElementById('bill-currency'),
+  tripSelect: document.getElementById('trip-select'),
   participantCount: document.getElementById('participant-count'),
   participantList: document.getElementById('participant-list'),
   expenseCount: document.getElementById('expense-count'),
@@ -124,10 +124,16 @@ el.expenseDateFilter.addEventListener('change', () => {
   if (currentBill) renderExpenses(currentBill);
 });
 
+function renderTripSelect(bill) {
+  if (!el.tripSelect) return;
+  el.tripSelect.innerHTML = `<option value="${escapeHtml(bill.name)}" selected>${escapeHtml(bill.name)}</option>`;
+  el.tripSelect.value = bill.name;
+}
+
 function renderBill(bill) {
   currentBill = bill;
   document.title = `SplitAny — ${bill.name}`;
-  el.billCurrency.textContent = bill.currency;
+  renderTripSelect(bill);
 
   const participants = bill.participants ?? [];
   el.participantCount.textContent = participants.length ? String(participants.length) : '';

@@ -32,40 +32,24 @@
 
       <p id="viewer-status" class="viewer-status" role="status">Loading shared bill…</p>
 
-      <nav class="mobile-tabs" aria-label="Bill sections" data-mobile-tabs hidden>
+      <nav class="mobile-tabs" aria-label="Trip sections" data-mobile-tabs hidden>
         <label class="mobile-section-picker">
-          <span class="field-label">Bill</span>
-          <select aria-label="Bill section" data-bill-select>
-            <option value="viewer-panel-bill">Bill</option>
+          <span class="field-label">Trip</span>
+          <select aria-label="Trip name" id="trip-select" data-bill-select>
+            <option value="">Loading trip…</option>
           </select>
         </label>
 
-        <div class="mobile-tabs-tabs">
-          <button role="tab" data-tab="viewer-panel-summary" aria-controls="viewer-panel-summary">Summary</button>
-          <button role="tab" data-tab="viewer-panel-people" aria-controls="viewer-panel-people">People</button>
-          <button role="tab" data-tab="viewer-panel-expenses" aria-controls="viewer-panel-expenses">Expenses</button>
-          <button role="tab" data-tab="viewer-panel-payments" aria-controls="viewer-panel-payments">Payments</button>
+        <div class="mobile-tabs-tabs" role="tablist" aria-label="Trip sections">
+          <button type="button" role="tab" data-tab="viewer-panel-summary" aria-controls="viewer-panel-summary">Summary</button>
+          <button type="button" role="tab" data-tab="viewer-panel-people" aria-controls="viewer-panel-people">People</button>
+          <button type="button" role="tab" data-tab="viewer-panel-expenses" aria-controls="viewer-panel-expenses">Expenses</button>
+          <button type="button" role="tab" data-tab="viewer-panel-payments" aria-controls="viewer-panel-payments">Payments</button>
         </div>
       </nav>
 
       <main id="viewer-content" class="layout" hidden>
         <div class="column">
-          <div
-            id="viewer-panel-bill"
-            class="tab-panel"
-            role="tabpanel"
-            aria-labelledby="bill-heading"
-            data-tab-panel
-          >
-            <section class="card" aria-labelledby="bill-heading">
-              <div class="card-header">
-                <h2 id="bill-heading">Bill</h2>
-                <span id="bill-currency" class="pill"></span>
-              </div>
-              
-            </section>
-          </div>
-
           <div
             id="viewer-panel-people"
             class="tab-panel"
