@@ -216,25 +216,20 @@ select {
     position: sticky;
     top: max(0px, env(safe-area-inset-top));
     z-index: 15;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     margin: 0 -4px 12px;
     padding: 6px;
-    overflow-x: auto;
     border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--bg-elevated);
     box-shadow: var(--shadow);
-    scrollbar-width: none;
-  }
-
-  .mobile-tabs::-webkit-scrollbar {
-    display: none;
   }
 
   .mobile-section-picker {
     display: flex;
-    flex: 1;
+    grid-column: 1 / -1;
     flex-direction: column;
     gap: 4px;
   }
@@ -247,7 +242,6 @@ select {
   }
 
   .mobile-tabs .button {
-    flex: 1 1 0;
     min-width: 0;
     min-height: 44px;
     padding: 8px 5px;
