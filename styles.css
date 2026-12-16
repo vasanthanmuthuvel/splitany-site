@@ -232,6 +232,20 @@ select {
     display: none;
   }
 
+  .mobile-section-picker {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mobile-section-picker select {
+    min-height: 44px;
+    border-color: var(--border-strong);
+    background: var(--bg-elevated);
+    font-weight: 600;
+  }
+
   .mobile-tabs .button {
     flex: 1 1 0;
     min-width: 0;
