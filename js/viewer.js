@@ -197,6 +197,13 @@ function renderBill(bill) {
     }
   });
 
+  // Close person dialog on overlay click or close button
+  el.personDialog.addEventListener('click', (event) => {
+    if (event.target === el.personDialog || event.target.closest('[data-close-person-dialog]')) {
+      el.personDialog.close();
+    }
+  });
+
   renderExpenses(bill);
 
   const incomes = bill.incomes ?? [];
