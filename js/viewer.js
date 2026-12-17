@@ -141,7 +141,15 @@ function renderBill(bill) {
     el.participantList,
     participants,
     'No people on this bill.',
-    (participant) => `<li class="list-item"><span class="list-title">${escapeHtml(participant.name)}</span></li>`,
+    (participant) => `
+      <li class="list-item participant-tab-item">
+        <button
+          class="person-tab"
+          type="button"
+          data-person-summary="${escapeHtml(participant.id)}"
+          aria-haspopup="dialog"
+        >${escapeHtml(participant.name)}</button>
+      </li>`,
   );
 
   renderExpenses(bill);
