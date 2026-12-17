@@ -149,5 +149,24 @@
 
     <script type="module" src="./js/mobile-tabs.js"></script>
     <script type="module" src="./js/viewer.js"></script>
+
+    <dialog id="person-dialog" class="dialog person-dialog" aria-labelledby="person-dialog-name">
+      <div class="person-dialog-content">
+        <div class="person-dialog-header">
+          <div>
+            <p class="field-label">Person overview</p>
+            <h2 id="person-dialog-name"></h2>
+          </div>
+          <button class="icon-button" type="button" data-close-person-dialog aria-label="Close person overview">&times;</button>
+        </div>
+        <p id="person-dialog-status" class="person-dialog-status"></p>
+        <div id="person-dialog-metrics" class="person-metrics"></div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/mobile-tabs.js"></script>
+    <script type="module" src="./js/viewer.js"></script>
   </body>
 </html>
