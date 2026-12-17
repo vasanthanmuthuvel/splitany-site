@@ -19,6 +19,10 @@ const el = {
   balanceList: document.getElementById('balance-list'),
   participantExpenseList: document.getElementById('participant-expense-list'),
   settlementList: document.getElementById('settlement-list'),
+  personDialog: document.getElementById('person-dialog'),
+  personDialogName: document.getElementById('person-dialog-name'),
+  personDialogStatus: document.getElementById('person-dialog-status'),
+  personDialogMetrics: document.getElementById('person-dialog-metrics'),
 };
 
 const HTML_ESCAPES = {
@@ -151,6 +155,47 @@ function renderBill(bill) {
         >${escapeHtml(participant.name)}</button>
       </li>`,
   );
+
+  el.participantList.addEventListener('click', (event) => {
+    const summaryButton = event.target.closest('[data-person-summary]');
+    if (summaryButton) {
+      const participantId = summaryButton.dataset.personSummary;
+      const bill = currentBill;
+      const participant = (bill?.participants ?? []).find((p) => p.id === participantId);
+      if (!participant) return;
+
+      const balances = computeBalances(bill);
+      const balance = balances.find((b) => b.id === participantId);
+      const expenses = computeParticipantExpenses(bill).find((e) => e.id === participantId);
+
+      if (!balance || !expenses) return;
+
+      const net = balance.net;
+      const owed = net < 0 ? Math.abs(net) : 0;
+      const toReceive = net > 0 ? net : 0;
+
+      el.personDialogName.textContent = participant.name;
+      el.personDialogStatus.textContent = net > 0
+        ? `${formatMoney(toReceive, bill.currency)} to receive`
+        : net < 0
+          ? `${formatMoney(owed, bill.currency)} to pay`
+          : 'Settled up';
+
+      el.personDialogMetrics.innerHTML = [
+        ['Balance', formatMoney(net, bill.currency)],
+        ['Spent', formatMoney(expenses.paid, bill.currency)],
+        ['Share', net > 0 ? `+${formatMoney(toReceive, bill.currency)}` : net < 0 ? `-${formatMoney(owed, bill.currency)}` : '—'],
+      ]
+        .map(([label, value]) => `\n      <div class="person-metric">
+          <span class="summary-label">${escapeHtml(label)}</span>
+          <span class="summary-value">${escapeHtml(value)}</span>
+        </div>`)
+        .join('');
+
+      el.personDialog.showModal();
+      return;
+    }
+  });
 
   renderExpenses(bill);
 
