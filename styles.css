@@ -1071,6 +1071,75 @@ input::placeholder {
   font-size: 15px;
 }
 
+/* Fun Facts Dialog */
+.fun-facts-dialog-content {
+  padding: 20px;
+  max-width: 420px;
+}
+
+.fun-facts-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fun-facts-dialog-header .field-label {
+  margin-bottom: 4px;
+}
+
+.fun-facts-dialog-header h2 {
+  overflow-wrap: anywhere;
+}
+
+.fun-facts-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.fun-fact-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fun-fact-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.fun-fact-icon {
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.fun-fact-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.fun-fact-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 4px;
+}
+
+.fun-fact-text {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
 .dialog h2 {
   font-size: 17px;
   margin-bottom: 4px;

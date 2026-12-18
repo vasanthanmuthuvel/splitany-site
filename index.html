@@ -132,7 +132,10 @@
             data-tab-panel
           >
             <section id="summary-section" class="card" aria-labelledby="summary-heading">
-              <div class="card-header"><h2 id="summary-heading">Summary</h2></div>
+              <div class="card-header">
+                <h2 id="summary-heading">Summary</h2>
+                <button id="fun-facts-button" class="button ghost" type="button" aria-haspopup="dialog">Fun Facts</button>
+              </div>
               <div id="summary-body" class="summary-grid"></div>
             </section>
 
@@ -165,6 +168,19 @@
         </div>
         <p id="person-dialog-status" class="person-dialog-status"></p>
         <div id="person-dialog-metrics" class="person-metrics"></div>
+      </div>
+    </dialog>
+
+    <dialog id="fun-facts-dialog" class="dialog fun-facts-dialog" aria-labelledby="fun-facts-dialog-title">
+      <div class="fun-facts-dialog-content">
+        <div class="fun-facts-dialog-header">
+          <div>
+            <p class="field-label">Trip insights</p>
+            <h2 id="fun-facts-dialog-title">Fun Facts</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-fun-facts-dialog aria-label="Close fun facts">&times;</button>
+        </div>
+        <div id="fun-facts-list" class="fun-facts-list"></div>
       </div>
     </dialog>
 

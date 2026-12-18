@@ -22,6 +22,9 @@ const el = {
   personDialogName: document.getElementById('person-dialog-name'),
   personDialogStatus: document.getElementById('person-dialog-status'),
   personDialogMetrics: document.getElementById('person-dialog-metrics'),
+  funFactsButton: document.getElementById('fun-facts-button'),
+  funFactsDialog: document.getElementById('fun-facts-dialog'),
+  funFactsList: document.getElementById('fun-facts-list'),
 };
 
 const HTML_ESCAPES = {
@@ -181,8 +184,10 @@ function renderBill(bill) {
           : 'Settled up';
 
       el.personDialogMetrics.innerHTML = [
-        ['Balance', formatMoney(net, bill.currency)],
         ['Spent', formatMoney(expenses.paid, bill.currency)],
+        ['Consumed', formatMoney(expenses.consumed, bill.currency)],
+        ['Received', formatMoney(balance.received, bill.currency)],
+        ['Sent', formatMoney(balance.sent, bill.currency)],
         ['Share', net > 0 ? `+${formatMoney(toReceive, bill.currency)}` : net < 0 ? `-${formatMoney(owed, bill.currency)}` : '—'],
       ]
         .map(([label, value]) => `\n      <div class="person-metric">
@@ -202,6 +207,23 @@ function renderBill(bill) {
       el.personDialog.close();
     }
   });
+
+  // Fun facts dialog
+  if (el.funFactsButton) {
+    el.funFactsButton.addEventListener('click', () => {
+      if (currentBill) {
+        renderFunFacts(currentBill);
+        el.funFactsDialog.showModal();
+      }
+    });
+  }
+  if (el.funFactsDialog) {
+    el.funFactsDialog.addEventListener('click', (event) => {
+      if (event.target === el.funFactsDialog || event.target.closest('[data-close-fun-facts-dialog]')) {
+        el.funFactsDialog.close();
+      }
+    });
+  }
 
   renderExpenses(bill);
 
@@ -319,3 +341,192 @@ async function loadBill() {
 }
 
 loadBill();
+
+function generateFunFacts(bill) {
+  const participants = bill.participants ?? [];
+  const expenses = bill.expenses ?? [];
+  const incomes = bill.incomes ?? [];
+  const currency = bill.currency;
+
+  if (!participants.length || !expenses.length) return [];
+
+  const balances = computeBalances(bill);
+  const breakdown = computeParticipantExpenses(bill);
+  const totals = computeTotals(bill);
+
+  const facts = [];
+
+  // 1. Biggest spender
+  const maxPaid = breakdown.reduce((max, p) => (p.paid > max.paid ? p : max), breakdown[0]);
+  if (maxPaid.paid > 0) {
+    facts.push({
+      icon: '💸',
+      title: 'Biggest Spender',
+      text: `${maxPaid.name} paid the most: ${formatMoney(maxPaid.paid, currency)} (${((maxPaid.paid / totals.total) * 100).toFixed(1)}% of total)`,
+    });
+  }
+
+  // 2. Most expenses recorded
+  const expenseCounts = breakdown.map(p => ({ name: p.name, count: p.expenses.filter(e => e.paid > 0).length }));
+  const maxExpenses = expenseCounts.reduce((max, p) => (p.count > max.count ? p : max), expenseCounts[0]);
+  if (maxExpenses.count > 0) {
+    facts.push({
+      icon: '📝',
+      title: 'Most Expenses Logged',
+      text: `${maxExpenses.name} recorded ${maxExpenses.count} expense${maxExpenses.count !== 1 ? 's' : ''}`,
+    });
+  }
+
+  // 3. Who consumed the most (highest share)
+  const maxConsumed = breakdown.reduce((max, p) => (p.consumed > max.consumed ? p : max), breakdown[0]);
+  if (maxConsumed.consumed > 0) {
+    facts.push({
+      icon: '🍽️',
+      title: 'Highest Share',
+      text: `${maxConsumed.name} consumed the most: ${formatMoney(maxConsumed.consumed, currency)}`,
+    });
+  }
+
+  // 4. Who got the best deal (paid least relative to share)
+  const withPositiveNet = breakdown.filter(p => {
+    const bal = balances.find(b => b.id === p.id);
+    return bal && bal.net > 0;
+  });
+  if (withPositiveNet.length) {
+    const bestDeal = withPositiveNet.reduce((best, p) => {
+      const bal = balances.find(b => b.id === p.id);
+      const ratio = bal.net / p.consumed;
+      const bestBal = balances.find(b => b.id === best.id);
+      const bestRatio = bestBal.net / best.consumed;
+      return ratio > bestRatio ? p : best;
+    }, withPositiveNet[0]);
+    const bal = balances.find(b => b.id === bestDeal.id);
+    facts.push({
+      icon: '🎉',
+      title: 'Best Deal',
+      text: `${bestDeal.name} comes out ahead by ${formatMoney(bal.net, currency)} (paid ${formatMoney(bestDeal.paid, currency)} vs consumed ${formatMoney(bestDeal.consumed, currency)})`,
+    });
+  }
+
+  // 5. Who owes the most
+  const maxOwes = balances.filter(b => b.net < 0).reduce((max, b) => (b.net < max.net ? b : max), balances[0]);
+  if (maxOwes.net < 0) {
+    facts.push({
+      icon: '💳',
+      title: 'Biggest Debt',
+      text: `${maxOwes.name} owes ${formatMoney(Math.abs(maxOwes.net), currency)} to settle up`,
+    });
+  }
+
+  // 6. Most generous (paid for others the most)
+  const paidForOthers = breakdown.map(p => {
+    const paidForOthersAmount = p.expenses
+      .filter(e => e.paid > 0 && e.shared)
+      .reduce((sum, e) => sum + (e.paid - e.consumed), 0);
+    return { name: p.name, amount: paidForOthersAmount };
+  }).filter(p => p.amount > 0);
+  if (paidForOthers.length) {
+    const mostGenerous = paidForOthers.reduce((max, p) => (p.amount > max.amount ? p : max), paidForOthers[0]);
+    facts.push({
+      icon: '🤝',
+      title: 'Most Generous',
+      text: `${mostGenerous.name} covered ${formatMoney(mostGenerous.amount, currency)} for others`,
+    });
+  }
+
+  // 7. Single largest expense
+  const largestExpense = expenses.reduce((max, e) => (toCents(e.amount) > toCents(max.amount) ? e : max), expenses[0]);
+  const largestPayer = participants.find(p => p.id === largestExpense.payerId)?.name ?? 'Someone';
+  facts.push({
+    icon: '🏷️',
+    title: 'Largest Expense',
+    text: `"${largestExpense.description}" — ${formatMoney(toCents(largestExpense.amount), currency)} paid by ${largestPayer}`,
+  });
+
+  // 8. Most active date
+  const dateCounts = new Map();
+  for (const expense of expenses) {
+    const date = expense.date || 'Undated';
+    dateCounts.set(date, (dateCounts.get(date) || 0) + 1);
+  }
+  const mostActiveDate = [...dateCounts.entries()].reduce((max, [date, count]) => (count > max.count ? { date, count } : max), { date: '', count: 0 });
+  if (mostActiveDate.count > 1) {
+    facts.push({
+      icon: '📅',
+      title: 'Busiest Day',
+      text: `${formatDate(mostActiveDate.date)} had ${mostActiveDate.count} expenses`,
+    });
+  }
+
+  // 9. Payment activity
+  if (incomes.length) {
+    const totalPayments = incomes.reduce((sum, i) => sum + toCents(i.amount), 0);
+    facts.push({
+      icon: '💰',
+      title: 'Payments Made',
+      text: `${incomes.length} payment${incomes.length !== 1 ? 's' : ''} totaling ${formatMoney(totalPayments, currency)} recorded`,
+    });
+  }
+
+  // 10. Most balanced person (closest to zero net)
+  const mostBalanced = balances.reduce((best, b) => (Math.abs(b.net) < Math.abs(best.net) ? b : best), balances[0]);
+  if (mostBalanced.net !== 0) {
+    facts.push({
+      icon: '⚖️',
+      title: 'Most Balanced',
+      text: `${mostBalanced.name} is closest to settled (${mostBalanced.net > 0 ? '+' : ''}${formatMoney(mostBalanced.net, currency)})`,
+    });
+  } else {
+    facts.push({
+      icon: '⚖️',
+      title: 'Perfectly Settled',
+      text: `${mostBalanced.name} is perfectly settled up!`,
+    });
+  }
+
+  // 11. Expense method variety
+  const methods = new Set(expenses.map(e => e.method || 'equal'));
+  if (methods.size > 1) {
+    facts.push({
+      icon: '🔀',
+      title: 'Split Variety',
+      text: `Used ${methods.size} different split method${methods.size !== 1 ? 's' : ''}: ${[...methods].map(m => methodLabel(m)).join(', ')}`,
+    });
+  }
+
+  // 12. Average expense amount
+  const avgExpense = totals.expenseCount ? Math.floor(totals.total / totals.expenseCount) : 0;
+  facts.push({
+    icon: '📊',
+    title: 'Average Expense',
+    text: `Average expense amount: ${formatMoney(avgExpense, currency)}`,
+  });
+
+  return facts;
+}
+
+function renderFunFacts(bill) {
+  const facts = generateFunFacts(bill);
+  if (!facts.length) {
+    el.funFactsList.innerHTML = '<p class="empty">Add expenses to see fun facts!</p>';
+    return;
+  }
+  // Pick a random fact each time the dialog opens
+  const randomFact = facts[Math.floor(Math.random() * facts.length)];
+  el.funFactsList.innerHTML = `
+    <div class="fun-fact-card">
+      <span class="fun-fact-icon">${escapeHtml(randomFact.icon)}</span>
+      <div class="fun-fact-content">
+        <h3 class="fun-fact-title">${escapeHtml(randomFact.title)}</h3>
+        <p class="fun-fact-text">${escapeHtml(randomFact.text)}</p>
+      </div>
+    </div>
+    <button id="fun-facts-refresh" class="button ghost" type="button" style="margin-top: 12px; width: 100%;">Show Another</button>
+  `;
+  
+  // Add refresh button handler
+  const refreshBtn = document.getElementById('fun-facts-refresh');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', () => renderFunFacts(bill));
+  }
+}
