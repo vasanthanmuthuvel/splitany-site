@@ -8,7 +8,6 @@
 import {
   computeBalances,
   computeParticipantExpenses,
-  computeSettlements,
   computeTotals,
   splitExpense,
   toCents,
@@ -76,7 +75,6 @@ const el = {
   summaryBody: document.getElementById('summary-body'),
   balanceList: document.getElementById('balance-list'),
   participantExpenseList: document.getElementById('participant-expense-list'),
-  settlementList: document.getElementById('settlement-list'),
   billDialog: document.getElementById('bill-dialog'),
   billForm: document.getElementById('bill-form'),
   billName: document.getElementById('bill-name'),
@@ -628,33 +626,6 @@ function renderParticipantExpenses() {
     .join('');
 }
 
-function renderSettlements() {
-  const bill = activeBill();
-  if (!bill) {
-    el.settlementList.innerHTML = '<li class="empty">Create a bill to see settlements.</li>';
-    return;
-  }
-
-  const settlements = computeSettlements(bill);
-  if (!settlements.length) {
-    el.settlementList.innerHTML = '<li class="empty">Nothing to settle up.</li>';
-    return;
-  }
-
-  el.settlementList.innerHTML = settlements
-    .map(
-      (settlement) => `
-      <li class="list-item">
-        <div class="list-main">
-          <span class="list-title">${escapeHtml(settlement.fromName)} → ${escapeHtml(settlement.toName)}</span>
-          <span class="list-meta">${escapeHtml(settlement.fromName)} pays ${escapeHtml(settlement.toName)}</span>
-        </div>
-        <span class="list-amount">${escapeHtml(formatMoney(settlement.amount, bill.currency))}</span>
-      </li>`,
-    )
-    .join('');
-}
-
 function render() {
   renderBillSelect();
   renderParticipants();
@@ -665,7 +636,6 @@ function render() {
   renderSummary();
   renderBalances();
   renderParticipantExpenses();
-  renderSettlements();
 }
 
 /* ---------------------------------------------------------------- actions */

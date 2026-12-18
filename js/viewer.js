@@ -1,4 +1,4 @@
-import { computeBalances, computeParticipantExpenses, computeSettlements, computeTotals, toCents } from './calc.js';
+import { computeBalances, computeParticipantExpenses, computeTotals, toCents } from './calc.js';
 import { formatDate, formatMoney, methodLabel } from './format.js';
 import { decodeState } from './share.js';
 import { normalizeBill } from './storage.js';
@@ -18,7 +18,6 @@ const el = {
   summaryBody: document.getElementById('summary-body'),
   balanceList: document.getElementById('balance-list'),
   participantExpenseList: document.getElementById('participant-expense-list'),
-  settlementList: document.getElementById('settlement-list'),
   personDialog: document.getElementById('person-dialog'),
   personDialogName: document.getElementById('person-dialog-name'),
   personDialogStatus: document.getElementById('person-dialog-status'),
@@ -289,16 +288,6 @@ function renderBill(bill) {
           </details>
         </li>`;
   });
-
-  const settlements = computeSettlements(bill);
-  renderList(el.settlementList, settlements, 'Nothing to settle up.', (settlement) => `
-    <li class="list-item">
-      <div class="list-main">
-        <span class="list-title">${escapeHtml(settlement.fromName)} → ${escapeHtml(settlement.toName)}</span>
-        <span class="list-meta">${escapeHtml(settlement.fromName)} pays ${escapeHtml(settlement.toName)}</span>
-      </div>
-      <span class="list-amount">${escapeHtml(formatMoney(settlement.amount, bill.currency))}</span>
-    </li>`);
 
   el.content.hidden = false;
   el.status.hidden = true;

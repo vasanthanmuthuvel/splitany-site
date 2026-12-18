@@ -45,6 +45,7 @@
           <button type="button" role="tab" data-tab="viewer-panel-people" aria-controls="viewer-panel-people">People</button>
           <button type="button" role="tab" data-tab="viewer-panel-expenses" aria-controls="viewer-panel-expenses">Expenses</button>
           <button type="button" role="tab" data-tab="viewer-panel-payments" aria-controls="viewer-panel-payments">Payments</button>
+          <button type="button" role="tab" data-tab="viewer-panel-participant-expenses" aria-controls="viewer-panel-participant-expenses">Per-person expenses</button>
         </div>
       </nav>
 
@@ -106,6 +107,20 @@
               <ul id="income-list" class="list"></ul>
             </section>
           </div>
+
+          <div
+            id="viewer-panel-participant-expenses"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="participant-expenses-heading"
+            data-tab-panel
+          >
+            <section class="card" aria-labelledby="participant-expenses-heading">
+              <div class="card-header"><h2 id="participant-expenses-heading">Per-person expenses</h2></div>
+              <p class="breakdown-note">Paid is what they paid up front; consumed is their assigned share. Expand a person for itemized expenses.</p>
+              <ul id="participant-expense-list" class="list participant-breakdown-list"></ul>
+            </section>
+          </div>
         </div>
 
         <div class="column side">
@@ -124,17 +139,6 @@
             <section class="card" aria-labelledby="balances-heading">
               <div class="card-header"><h2 id="balances-heading">Balances</h2></div>
               <ul id="balance-list" class="list"></ul>
-            </section>
-
-            <section class="card" aria-labelledby="participant-expenses-heading">
-              <div class="card-header"><h2 id="participant-expenses-heading">Per-person expenses</h2></div>
-              <p class="breakdown-note">Paid is what they paid up front; consumed is their assigned share. Expand a person for itemized expenses.</p>
-              <ul id="participant-expense-list" class="list participant-breakdown-list"></ul>
-            </section>
-
-            <section class="card" aria-labelledby="settlements-heading">
-              <div class="card-header"><h2 id="settlements-heading">Who pays whom</h2></div>
-              <ul id="settlement-list" class="list"></ul>
             </section>
           </div>
         </div>
